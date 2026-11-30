@@ -6,6 +6,6 @@
     "check:html": "html-validate \"public-check/**/*.html\""
   },
   "devDependencies": {
-    "html-validate": "^9.7.1"
+    "html-validate": "^11.23.0"
   }
 }
