@@ -6,7 +6,7 @@ description: Vedad Letić - Research Assistant at the AIB laboratory.
 group: research-staff
 role: Research Assistant
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/vedad_letic.jpg
+photo: /images/people/vedad-letic.jpg
 photo_alt: Vedad Letić
 weight: 8
 summary: Calculus methods in Artificial Intelligence and Bioinformatics; Current research

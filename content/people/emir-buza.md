@@ -6,7 +6,7 @@ description: Emir Buza - Associate Professor at the AIB laboratory.
 group: research-staff
 role: Associate Professor
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/emir_buza.jpg
+photo: /images/people/emir-buza.jpg
 photo_alt: Emir Buza
 weight: 4
 summary: His main occupation is in the field of database systems and data mining.

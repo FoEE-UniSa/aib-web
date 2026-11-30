@@ -6,7 +6,7 @@ description: Dušanka Bošković - Professor at the AIB laboratory.
 group: research-staff
 role: Professor
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/dusanka_boskovic.jpg
+photo: /images/people/dusanka-boskovic.jpg
 photo_alt: Dušanka Bošković
 weight: 3
 summary: An advanced understanding of software development life cycle, including analysis,

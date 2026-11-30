@@ -6,7 +6,7 @@ description: Lejla Begić Fazlić - Senior Researcher at the AIB laboratory.
 group: research-staff
 role: Senior Researcher
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/lejla-begic.jpg
+photo: /images/people/lejla-begic-fazlic.jpg
 photo_alt: Lejla Begić Fazlić
 weight: 9
 summary: Bioinformatics, Artificial Intelligence

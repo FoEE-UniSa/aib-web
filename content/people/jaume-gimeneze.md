@@ -6,7 +6,7 @@ description: Jaume Gimeneze - Telecommunications Engineer at the AIB laboratory.
 group: research-staff
 role: Telecommunications Engineer
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2016/05/jaume-gimeneze.png
+photo: /images/people/jaume-gimeneze.png
 photo_alt: Jaume Gimeneze
 weight: 15
 summary: Neuropsyhological process modelling in behavioural neurology that studies

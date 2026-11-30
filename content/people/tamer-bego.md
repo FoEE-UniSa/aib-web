@@ -6,7 +6,7 @@ description: Tamer Bego - Professor at the AIB laboratory.
 group: research-staff
 role: Professor
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/tamer_bego.jpg
+photo: /images/people/tamer-bego.jpg
 photo_alt: Tamer Bego
 weight: 11
 summary: My subjects of interest are clinical genetics, and molecular diagnostics

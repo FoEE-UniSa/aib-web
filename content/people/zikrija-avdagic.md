@@ -7,7 +7,7 @@ description: Zikrija Avdagić - Professor and head of the AIB research group at 
 group: leadership
 role: Professor and head of the AIB research group
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2013/11/zikrija_avdagic.png
+photo: /images/people/zikrija-avdagic.png
 photo_alt: Zikrija Avdagić
 weight: 1
 summary: Professor at the Faculty of Electrical Engineering, University of Sarajevo,

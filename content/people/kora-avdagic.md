@@ -6,7 +6,7 @@ description: Kora Avdagić - Doctor of Pharmacy at the AIB laboratory.
 group: research-staff
 role: Doctor of Pharmacy
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2016/05/kora-avdagic.png
+photo: /images/people/kora-avdagic.png
 photo_alt: Kora Avdagić
 weight: 16
 summary: Post graduate Specialty Clinical Pharmacy Resident - Psychiatry/Neurology

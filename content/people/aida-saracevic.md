@@ -6,7 +6,7 @@ description: Aida Saračević - Assistant Professor at the AIB laboratory.
 group: research-staff
 role: Assistant Professor
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/aida_saracevic.png
+photo: /images/people/aida-saracevic.png
 photo_alt: Aida Saračević
 weight: 13
 summary: My current research is in the area of lung cancer, more specifically Epithelial

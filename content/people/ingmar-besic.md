@@ -6,7 +6,7 @@ description: Ingmar Bešić - Associate Professor at the AIB laboratory.
 group: research-staff
 role: Associate Professor
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/ingmar_besic.jpg
+photo: /images/people/ingmar-besic.jpg
 photo_alt: Ingmar Bešić
 weight: 6
 summary: Computer Vision,3D Scanning, Intelligent Control

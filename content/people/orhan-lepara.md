@@ -6,7 +6,7 @@ description: Orhan Lepara - Professor at the AIB laboratory.
 group: research-staff
 role: Professor
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/orhan_lepara.png
+photo: /images/people/orhan-lepara.png
 photo_alt: Orhan Lepara
 weight: 12
 summary: Internal Medicine Specialist -Senior Teaching and Research Assistantat theFaculty

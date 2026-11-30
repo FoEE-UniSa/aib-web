@@ -6,7 +6,7 @@ description: Amila Akagić - Professor at the AIB laboratory.
 group: research-staff
 role: Professor
 affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
-photo: /uploads/2014/06/amila_akagic.png
+photo: /images/people/amila-akagic.png
 photo_alt: Amila Akagić
 weight: 7
 summary: Current research emphasis is heterogeneous computing, which is a computing
