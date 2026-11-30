@@ -1,5 +1,25 @@
 :root {
 	--aib-accent: #38b7ee;
+	--aib-font-sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--aib-font-serif: "Noto Serif", Georgia, "Times New Roman", serif;
+	--bs-body-font-family: var(--aib-font-sans);
+	--bs-body-bg: #fcfbf8;
+	--bs-body-color: #232629;
+	--bs-tertiary-bg: #f5f2eb;
+	--bs-secondary-bg: #efece4;
+	--bs-border-color: #ddd8ce;
+	--bs-border-radius: 0.35rem;
+	--bs-border-radius-sm: 0.25rem;
+	--bs-border-radius-lg: 0.5rem;
+}
+
+[data-bs-theme="dark"] {
+	--bs-body-bg: #181a1b;
+	--bs-body-color: #e8e6e1;
+	--bs-tertiary-bg: #202325;
+	--bs-secondary-bg: #24282b;
+	--bs-border-color: #343a40;
+	--bs-secondary-color: #a8a29a;
 }
 
 html {
@@ -8,7 +28,36 @@ html {
 }
 
 body {
+	font-family: var(--aib-font-sans);
+	background-color: var(--bs-body-bg);
+	color: var(--bs-body-color);
 	text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+	font-family: var(--aib-font-serif);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.navbar-brand .fs-4 {
+	font-family: var(--aib-font-serif);
+}
+
+.publication-title {
+	font-family: var(--aib-font-serif);
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.academic-label {
+	font-family: var(--aib-font-sans);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 }
 
 /* Skip link */
@@ -50,6 +99,7 @@ body {
 
 .eyebrow {
 	color: var(--bs-primary);
+	letter-spacing: 0.08em;
 }
 
 [data-bs-theme="dark"] .eyebrow {
@@ -112,7 +162,7 @@ body {
 
 /* Long-form content */
 .prose {
-	max-width: 72ch;
+	max-width: 70ch;
 }
 
 .prose-wide {
@@ -126,7 +176,7 @@ body {
 .prose h2 {
 	margin-top: 2.5rem;
 	margin-bottom: 1rem;
-	font-size: 1.6rem;
+	font-size: 1.65rem;
 	font-weight: 600;
 }
 
@@ -139,7 +189,7 @@ body {
 
 .prose p,
 .prose li {
-	line-height: 1.7;
+	line-height: 1.75;
 }
 
 .prose a {
@@ -269,13 +319,17 @@ body {
 }
 
 /* Cards */
-.project-card {
-	transition: transform 0.15s ease, box-shadow 0.15s ease;
+.project-card,
+.person-card {
+	border: 1px solid var(--bs-border-color) !important;
+	box-shadow: none !important;
+	transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.project-card:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+.project-card:hover,
+.person-card:hover {
+	border-color: var(--bs-primary) !important;
+	transform: translateY(-1px);
 }
 
 /* People */

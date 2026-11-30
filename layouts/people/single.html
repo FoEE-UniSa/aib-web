@@ -33,7 +33,7 @@
 				{{ with .Params.role }}<p class="lead text-body-secondary mb-0">{{ . }}</p>{{ end }}
 			</header>
 			<div class="prose">{{ .Content }}</div>
-			{{ $legacy := where hugo.Data.legacy_publications "slug" $slug }}
+			{{ $legacy := where hugo.Data.selected_references "slug" $slug }}
 
 			{{ if $pubs }}
 			<section class="mt-5">
@@ -44,11 +44,11 @@
 				<ul class="list-unstyled">
 					{{ range first 10 $pubs }}
 					<li class="mb-3">
-						<p class="mb-1">
+						<p class="mb-1 publication-title">
 							{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
 						</p>
 						<p class="small text-body-secondary mb-0">
-							{{ .authors }}{{ with .venue }} &middot; {{ . }}{{ end }}{{ with .year }} &middot; {{ . }}{{ end }}{{ with .cited_by }} &middot; cited by {{ . }}{{ end }}
+							{{ .authors }}{{ with .venue }} &middot; {{ . }}{{ end }}{{ with .year }} &middot; {{ . }}{{ end }}{{ with .cited_by }} &middot; cited by {{ . }}{{ end }}{{ with .doi }} &middot; <a href="https://doi.org/{{ . }}">DOI</a>{{ end }}{{ if and .scholar_url .doi }} &middot; <a href="{{ .scholar_url }}">Scholar</a>{{ end }}
 						</p>
 					</li>
 					{{ end }}
@@ -58,7 +58,7 @@
 				{{ end }}
 				{{ with $legacy }}
 				<details class="mt-4">
-					<summary class="fw-semibold">Selected references from the archived profile</summary>
+					<summary class="fw-semibold">Selected references</summary>
 					<ul class="list-unstyled mt-3">
 						{{ range . }}
 						<li class="mb-3">
