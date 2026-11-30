@@ -1,0 +1,179 @@
+- date: October 2013
+  year: 2013
+  sort: 201310
+  event: 3rd Munich Lung Conference
+  title: Modeling of computer aided simulator in control of NSCLC treatment based
+    on EGFR gene mutations' artificial neural network classifier and microarray expression
+  pdf: files/posters/munich-poster-za.pdf
+  size: 1.2 MB
+  thumbnail: images/posters/munich-poster-za.jpg
+- date: April 2013
+  year: 2013
+  sort: 201304
+  event: Respiratory Society Congress – Sarajevo
+  title: Computer aided lung cancer classification of mutated EGFR exons using artificial
+    intelligence methods
+  pdf: files/posters/kongres-sarajevo-poster.pdf
+  size: 1.1 MB
+  thumbnail: images/posters/kongres-sarajevo-poster.jpg
+- date: January 2011
+  year: 2011
+  sort: 201101
+  event: FMON
+  title: Application of artificial intelligence methods in the fields of biomedical
+    engineering and bioinformatics
+  pdf: files/posters/federalni-2011.pdf
+  size: 1.7 MB
+  thumbnail: images/posters/federalni-2011.jpg
+- date: '2011'
+  year: 2011
+  sort: 201100
+  event: Linnaeus–Palme Exchange Programme
+  title: Applications of artificial intelligence in areas of control engineering
+  pdf: files/posters/mdh1.pdf
+  size: 1.1 MB
+  thumbnail: images/posters/mdh1.jpg
+- date: October 2008
+  year: 2008
+  sort: 200810
+  event: ICES2008 Sarajevo
+  title: Application of connected fuzzy models with possibilities of using non-standard
+    fuzzy sets in the process of planning production and sales for a new product
+  pdf: files/posters/sarajevo.pdf
+  size: 338 KB
+  thumbnail: images/posters/sarajevo.jpg
+- date: July 2008
+  year: 2008
+  sort: 200807
+  event: ISEI London
+  title: Track layout design using modified genetic algorithm
+  pdf: files/posters/london.pdf
+  size: 1.2 MB
+  thumbnail: images/posters/london.jpg
+- date: May 2008
+  year: 2008
+  sort: 200805
+  event: 9th WSEAS International Conference on Fuzzy Systems
+  title: Fuzzy model in urban planning
+  pdf: files/posters/sofija-2.pdf
+  size: 511 KB
+  thumbnail: images/posters/sofija-2.jpg
+- date: May 2008
+  year: 2008
+  sort: 200805
+  event: 9th WSEAS International Conference on Fuzzy Systems
+  title: Code evaluation using fuzzy logic
+  pdf: files/posters/sofija1.pdf
+  size: 274 KB
+  thumbnail: images/posters/sofija1.jpg
+- date: '2008'
+  year: 2008
+  sort: 200800
+  event: GAUSS
+  title: Applying fuzzy logic and genetic algorithms for multicriteria land valorization
+  pdf: files/posters/grcka.pdf
+  size: 536 KB
+  thumbnail: images/posters/grcka.jpg
+- date: July 2007
+  year: 2007
+  sort: 200707
+  event: ETF Sarajevo
+  title: Static linking of phonemes to polygonal 3D model's facial expressions
+  pdf: files/posters/neuronska-animacija.pdf
+  size: 1024 KB
+  thumbnail: images/posters/neuronska-animacija.jpg
+- date: June 2007
+  year: 2007
+  sort: 200706
+  event: INISTA Istanbul
+  title: Automatic detection of CO content in smoke condensate using adaptive neuro-fuzzy
+    inference systems
+  pdf: files/posters/inista.pdf
+  size: 543 KB
+  thumbnail: images/posters/inista.jpg
+- date: April 2007
+  year: 2007
+  sort: 200704
+  event: DAAD – BiHSP – Scholarship programme
+  title: Intelligent agent framework (IAF) for software applications development
+  pdf: files/posters/paderborn.pdf
+  size: 1.2 MB
+  thumbnail: images/posters/paderborn.jpg
+- date: December 2006
+  year: 2006
+  sort: 200612
+  event: ETF Sarajevo
+  title: Modeling of fuzzy system for prostate cancer risk estimation using coevolutionary
+    algorithm
+  pdf: files/posters/koevolucija.pdf
+  size: 1.7 MB
+  thumbnail: images/posters/koevolucija.jpg
+- date: December 2006
+  year: 2006
+  sort: 200612
+  event: Sarajevo Summer School
+  title: Feed forward neural network for protein structure prediction
+  pdf: files/posters/proteni.pdf
+  size: 900 KB
+  thumbnail: images/posters/proteni.jpg
+- date: December 2006
+  year: 2006
+  sort: 200612
+  event: CORP
+  title: Applications of fuzzy logic in geographic information systems for multiple
+    criteria decision making
+  pdf: files/posters/almir.pdf
+  size: 2.4 MB
+  thumbnail: images/posters/almir.jpg
+- date: '2006'
+  year: 2006
+  sort: 200600
+  event: SCIS & ISIS Tokyo
+  title: Design of neural network controller for robotic manipulator based on evolutionary
+    algorithms
+  pdf: files/posters/tokio.pdf
+  size: 1.6 MB
+  thumbnail: images/posters/tokio.jpg
+- date: December 2005
+  year: 2005
+  sort: 200512
+  event: GAUSS
+  title: Application of artificial intelligence methods in geographic information
+    system
+  pdf: files/posters/gis.pdf
+  size: 1.4 MB
+  thumbnail: images/posters/gis.jpg
+- date: October 2005
+  year: 2005
+  sort: 200510
+  event: DAAD – BiHSP – Scholarship programme
+  title: Intelligente Verfahren zur Regelung von Fahrzeugen und Fahrzeugkomponenten
+  pdf: files/posters/stolica.pdf
+  size: 1.5 MB
+  thumbnail: images/posters/stolica.jpg
+- date: June 2005
+  year: 2005
+  sort: 200506
+  event: GAUSS
+  title: Application of genetic algorithm to problem of multicriterial optimization
+    in land use planning
+  pdf: files/posters/gauss.pdf
+  size: 910 KB
+  thumbnail: images/posters/gauss.jpg
+- date: '2005'
+  year: 2005
+  sort: 200500
+  event: UNESCO Project
+  title: Virtual 3D reconstruction of heritage sites in Bosnia and Herzegovina
+  pdf: files/posters/stecak.pdf
+  size: 1.0 MB
+  thumbnail: images/posters/stecak.jpg
+- date: October 2004
+  year: 2004
+  sort: 200410
+  event: DAAD – BiHSP – Scholarship programme
+  title: Automatische Längs- und Querführung von Fahrzeugen mit Hilfe künstlicher
+    neuronaler Netze
+  pdf: files/posters/auto.pdf
+  size: 1.2 MB
+  thumbnail: images/posters/auto.jpg

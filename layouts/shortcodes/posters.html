@@ -1,0 +1,13 @@
+<div class="poster-list">
+	{{ range hugo.Data.posters }}
+	<article class="poster-item">
+		<div class="poster-thumb"><img src="{{ .thumbnail | relURL }}" alt="" loading="lazy"></div>
+		<div class="poster-content">
+			<div class="poster-date">{{ .date }}</div>
+			<h2 class="poster-title"><a href="{{ .pdf | relURL }}" target="_blank" rel="noopener">{{ .title }}</a></h2>
+			<p class="poster-event">{{ .event }}</p>
+			<p class="poster-file"><a href="{{ .pdf | relURL }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>PDF</a><span>{{ .size }}</span></p>
+		</div>
+	</article>
+	{{ end }}
+</div>
