@@ -7,26 +7,18 @@
 			<header class="mb-4 pb-3 border-bottom">
 				<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
 					{{ with .Params.code }}<span class="badge bg-primary-subtle text-primary-emphasis">{{ . }}</span>{{ end }}
-					{{ if eq .Params.status "archived" }}<span class="badge bg-secondary-subtle text-secondary-emphasis">Archived</span>{{ end }}
 				</div>
 				<h1 class="display-6 fw-bold mb-0">{{ .Title }}</h1>
 			</header>
-			<div class="alert bg-body-tertiary border d-flex gap-2" role="note">
-				<i class="bi bi-archive" aria-hidden="true"></i>
-				<div>The original project document was hosted on Google Docs and is no longer publicly available. This page preserves the project title and code from the original AIB website.</div>
-			</div>
 			{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 			{{ with .Params.document }}
 			<section class="mt-4">
-				<h2 class="h4">Project documentation</h2>
-				<p class="small text-body-secondary">The original document was hosted on Google Docs. The link is preserved from the old project page and may no longer be available.</p>
-				<p class="mb-1"><a href="{{ . }}" target="_blank" rel="noopener">Open original Google Docs document <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></p>
-				<p class="small text-body-secondary text-break mb-0">{{ . }}</p>
+				<h2 class="h4">Documentation</h2>
+				<p class="mb-0 text-break"><a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></p>
 			</section>
 			{{ end }}
 			<section class="mt-4">
 				<h2 class="h4">Related publications</h2>
-				<p class="text-body-secondary">Search for publications related to this project by title:</p>
 				<div class="d-flex flex-wrap gap-2">
 					<a class="btn btn-outline-primary btn-sm" href="{{ $scholar }}" target="_blank" rel="noopener">Google Scholar <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
 				</div>
