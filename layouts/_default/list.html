@@ -10,7 +10,7 @@
 	<ul class="list-group list-group-flush mt-4">
 		{{ range .ByTitle }}
 		<li class="list-group-item px-0">
-			<a class="text-decoration-none" href="{{ .RelPermalink }}">{{ .Title }}</a>
+			<a class="text-decoration-none" href="{{ .RelPermalink | relURL }}">{{ .Title }}</a>
 		</li>
 		{{ end }}
 	</ul>

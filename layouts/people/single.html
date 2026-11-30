@@ -4,11 +4,13 @@
 	<div class="row g-4 g-lg-5">
 		<div class="col-md-4 col-lg-3">
 			{{ with .Params.photo }}
-			<img src="{{ . }}" alt="{{ $.Params.photo_alt | default $.Title }}" class="img-fluid person-portrait shadow-sm mb-4" loading="lazy">
+			<img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Params.photo_alt | default $.Title }}" class="img-fluid person-portrait shadow-sm mb-4" loading="lazy">
 			{{ end }}
 			{{ with .Params.cv }}
 			{{ $external := hasPrefix . "http" }}
-			<a class="btn btn-primary btn-sm mb-4" href="{{ . }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}><i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Curriculum vitae</a>
+			{{ $cvHref := . }}
+			{{ if not $external }}{{ $cvHref = . | strings.TrimPrefix "/" | relURL }}{{ end }}
+			<a class="btn btn-primary btn-sm mb-4" href="{{ $cvHref }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}><i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Curriculum vitae</a>
 			{{ end }}
 			{{ with .Params.links }}
 			<h2 class="h6 text-uppercase text-body-secondary">Profiles</h2>
@@ -18,7 +20,7 @@
 				{{ end }}
 			</ul>
 			{{ end }}
-			<a class="small text-decoration-none" href="/people/"><i class="bi bi-arrow-left" aria-hidden="true"></i> All people</a>
+			<a class="small text-decoration-none" href="{{ "people/" | relURL }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> All people</a>
 		</div>
 		<div class="col-md-8 col-lg-9">
 			<header class="mb-4 pb-3 border-bottom">

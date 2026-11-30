@@ -15,7 +15,7 @@
 					<h2 class="h5 card-title">{{ .Title }}</h2>
 				</div>
 				<div class="card-footer bg-transparent border-0 pb-3">
-					<a class="stretched-link link-primary text-decoration-none" href="{{ .RelPermalink }}" aria-label="View project {{ with .Params.code }}{{ . }}: {{ end }}{{ .Title }}">View project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+					<a class="stretched-link link-primary text-decoration-none" href="{{ .RelPermalink | relURL }}" aria-label="View project {{ with .Params.code }}{{ . }}: {{ end }}{{ .Title }}">View project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
 				</div>
 			</article>
 		</div>

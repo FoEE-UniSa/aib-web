@@ -86,9 +86,9 @@ URLs from the old site are preserved through `url` front matter.
   navigation.
 - Map tiles require internet access. No tile API key is used; OpenStreetMap
   attribution is included. Leaflet is vendored locally.
-- The site is configured for the custom domain `aib.etf.unsa.ba` (`static/CNAME`).
-  If Pages is served from a different domain or a project path, adjust the
-  `baseURL` in `hugo.toml`; the Actions build also passes the Pages base URL.
+- The site is configured for the custom domain `aib.etf.unsa.ba` (`static/CNAME`)
+  and `hugo.toml`. The Actions build uses that `baseURL`; it does not override it
+  with the GitHub Pages project URL.
 
 ## Security
 

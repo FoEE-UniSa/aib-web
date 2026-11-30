@@ -22,11 +22,12 @@
 	{{ end }}
 </details>
 
-<script src="/leaflet/leaflet.js"></script>
+<script src="{{ "leaflet/leaflet.js" | relURL }}"></script>
 <script>
 (function () {
 	'use strict';
 	var data = {{ hugo.Data.world | jsonify | safeJS }};
+	var base = '{{ site.BaseURL }}';
 	var canvas = document.getElementById('map_canvas');
 	if (!canvas || typeof L === 'undefined') {
 		return;
@@ -43,7 +44,7 @@
 	var icons = {};
 	data.categories.forEach(function (category) {
 		icons[category.id] = L.icon({
-			iconUrl: category.icon,
+			iconUrl: base + category.icon,
 			iconSize: [category.size, category.size],
 			iconAnchor: [category.size / 2, category.size / 2],
 			popupAnchor: [0, -category.size / 2]

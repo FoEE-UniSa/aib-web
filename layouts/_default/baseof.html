@@ -4,14 +4,14 @@
 	{{ partial "head.html" . }}
 </head>
 <body class="d-flex flex-column min-vh-100{{ if .IsHome }} home{{ else }} page{{ end }}">
-	<a class="skip-link" href="#main">Skip to main content</a>
+	<a class="skip-link" href="{{ .RelPermalink | relURL }}#main">Skip to main content</a>
 	{{ partial "navbar.html" . }}
 	<main id="main" class="flex-grow-1">
 		{{ block "main" . }}{{ end }}
 	</main>
 	{{ partial "footer.html" . }}
-	<script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-	<script src="/js/theme.js"></script>
+	<script src="{{ "vendor/bootstrap/bootstrap.bundle.min.js" | relURL }}"></script>
+	<script src="{{ "js/theme.js" | relURL }}"></script>
 	{{ block "scripts" . }}{{ end }}
 </body>
 </html>

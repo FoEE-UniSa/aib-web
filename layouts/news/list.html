@@ -12,7 +12,7 @@
 			<article class="card h-100 shadow-sm">
 				<div class="card-body">
 					{{ if not .Date.IsZero }}<time class="small text-body-secondary" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}
-					<h2 class="h5 mt-1"><a class="stretched-link text-decoration-none" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+					<h2 class="h5 mt-1"><a class="stretched-link text-decoration-none" href="{{ .RelPermalink | relURL }}">{{ .Title }}</a></h2>
 					{{ with .Summary }}<p class="text-body-secondary mb-0">{{ . | plainify | truncate 200 }}</p>{{ end }}
 				</div>
 			</article>

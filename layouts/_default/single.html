@@ -22,7 +22,10 @@
 				<div class="col-lg-4 order-lg-2">
 					<nav class="toc sticky-lg-top" aria-label="On this page" style="top: 5.5rem;">
 						<h2 class="h6 text-uppercase text-body-secondary">On this page</h2>
-						{{ .TableOfContents }}
+						{{ $toc := .TableOfContents }}
+						{{ $tocPrefix := .RelPermalink | relURL }}
+						{{ $toc = replaceRE `href="#` (printf `href="%s#` $tocPrefix) $toc }}
+						{{ $toc | safeHTML }}
 					</nav>
 				</div>
 				<div class="col-lg-8 order-lg-1">

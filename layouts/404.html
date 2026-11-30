@@ -5,14 +5,14 @@
 			<p class="display-1 fw-bold text-primary mb-0" aria-hidden="true">404</p>
 			<h1 class="h3 mb-2">Page not found</h1>
 			<p class="text-body-secondary mb-4">The page you are looking for does not exist or has moved.</p>
-			<form class="mb-4" method="get" action="/search/" role="search">
+			<form class="mb-4" method="get" action="{{ "search/" | relURL }}" role="search">
 				<label class="form-label" for="s">Search the site</label>
 				<div class="input-group">
 					<input class="form-control" type="search" id="s" name="s" autocomplete="off">
 					<button class="btn btn-primary" type="submit">Search</button>
 				</div>
 			</form>
-			<a class="btn btn-outline-secondary" href="/"><i class="bi bi-house me-1" aria-hidden="true"></i>Back to home</a>
+			<a class="btn btn-outline-secondary" href="{{ site.BaseURL }}"><i class="bi bi-house me-1" aria-hidden="true"></i>Back to home</a>
 		</div>
 	</div>
 </div>

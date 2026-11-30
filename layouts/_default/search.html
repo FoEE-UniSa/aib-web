@@ -6,7 +6,7 @@
 			<header class="mb-4 pb-3 border-bottom">
 				<h1 class="display-6 fw-bold mb-0">Search</h1>
 			</header>
-			<form id="search-form" method="get" action="/search/" role="search" class="mb-4">
+			<form id="search-form" method="get" action="{{ "search/" | relURL }}" role="search" class="mb-4">
 				<label class="form-label" for="s">Search the site</label>
 				<div class="input-group">
 					<input class="form-control" type="search" id="s" name="s" autocomplete="off">
@@ -24,5 +24,5 @@
 {{ end }}
 
 {{ define "scripts" }}
-<script src="/js/search.js"></script>
+<script src="{{ "js/search.js" | relURL }}"></script>
 {{ end }}

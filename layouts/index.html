@@ -8,12 +8,12 @@
 				<h1 class="display-4 fw-bold mb-3">AIB</h1>
 				<p class="lead mb-4">{{ site.Params.description }}</p>
 				<div class="d-flex flex-wrap gap-2">
-					<a class="btn btn-primary btn-lg" href="/projects/">Projects</a>
-					<a class="btn btn-outline-primary btn-lg" href="/people/">People</a>
+					<a class="btn btn-primary btn-lg" href="{{ "projects/" | relURL }}">Projects</a>
+					<a class="btn btn-outline-primary btn-lg" href="{{ "people/" | relURL }}">People</a>
 				</div>
 			</div>
 			<div class="col-lg-5 text-center">
-				<img src="/img/aib_logo.png" alt="" class="img-fluid hero-logo" width="950" height="136">
+				<img src="{{ "img/aib_logo.png" | relURL }}" alt="" class="img-fluid hero-logo" width="950" height="136">
 			</div>
 		</div>
 	</div>
@@ -33,19 +33,19 @@
 					<div class="card-body">
 						<h2 class="h5">Quick links</h2>
 						<div class="list-group list-group-flush">
-							<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" href="/projects/">
+							<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" href="{{ "projects/" | relURL }}">
 								<span><i class="bi bi-diagram-3 me-2" aria-hidden="true"></i>Projects</span>
 								<i class="bi bi-chevron-right" aria-hidden="true"></i>
 							</a>
-							<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" href="/people/">
+							<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" href="{{ "people/" | relURL }}">
 								<span><i class="bi bi-people me-2" aria-hidden="true"></i>People</span>
 								<i class="bi bi-chevron-right" aria-hidden="true"></i>
 							</a>
-							<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" href="/projects/posters/">
+							<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" href="{{ "projects/posters/" | relURL }}">
 								<span><i class="bi bi-easel me-2" aria-hidden="true"></i>Posters</span>
 								<i class="bi bi-chevron-right" aria-hidden="true"></i>
 							</a>
-							<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" href="/news/">
+							<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" href="{{ "news/" | relURL }}">
 								<span><i class="bi bi-newspaper me-2" aria-hidden="true"></i>News</span>
 								<i class="bi bi-chevron-right" aria-hidden="true"></i>
 							</a>
@@ -58,7 +58,7 @@
 						<p class="small text-body-secondary mb-2">Zmaja od Bosne bb<br>71000 Sarajevo, Bosnia and Herzegovina</p>
 						<a class="small text-decoration-none" href="mailto:zikrija.avdagic@etf.unsa.ba">zikrija.avdagic@etf.unsa.ba</a>
 						<div class="mt-3">
-							<a class="btn btn-sm btn-outline-primary" href="/contact/">Contact details</a>
+							<a class="btn btn-sm btn-outline-primary" href="{{ "contact/" | relURL }}">Contact details</a>
 						</div>
 					</div>
 				</div>
@@ -73,7 +73,7 @@
 	<div class="container">
 		<div class="d-flex justify-content-between align-items-center mb-4">
 			<h2 class="h3 mb-0">News</h2>
-			<a class="link-primary text-decoration-none" href="/news/">All news <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+			<a class="link-primary text-decoration-none" href="{{ "news/" | relURL }}">All news <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
 		</div>
 		<div class="row g-4">
 			{{ range first 3 .Pages.ByDate.Reverse }}
@@ -81,7 +81,7 @@
 				<article class="card h-100 shadow-sm">
 					<div class="card-body">
 						<time class="small text-body-secondary" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
-						<h3 class="h5 mt-1"><a class="stretched-link text-decoration-none" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+						<h3 class="h5 mt-1"><a class="stretched-link text-decoration-none" href="{{ .RelPermalink | relURL }}">{{ .Title }}</a></h3>
 					</div>
 				</article>
 			</div>

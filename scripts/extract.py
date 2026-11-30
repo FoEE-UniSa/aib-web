@@ -217,12 +217,14 @@ def slugify(text: str) -> str:
 
 
 def rewrite_urls(content: str) -> str:
-    content = content.replace("http://aib.etf.unsa.ba/wp-content/uploads/", "/uploads/")
-    content = content.replace("https://aib.etf.unsa.ba/wp-content/uploads/", "/uploads/")
-    content = content.replace("http://aib.etf.unsa.ba/", "/")
-    content = content.replace("https://aib.etf.unsa.ba/", "/")
-    content = re.sub(r"https?://aib\.etf\.unsa\.ba(?=[\"'\s])", "/", content)
-    content = content.replace("http://aib.etf.unsa.ba", "/")
+    content = content.replace("http://aib.etf.unsa.ba/wp-content/uploads/", "uploads/")
+    content = content.replace("https://aib.etf.unsa.ba/wp-content/uploads/", "uploads/")
+    content = content.replace("http://aib.etf.unsa.ba/", "")
+    content = content.replace("https://aib.etf.unsa.ba/", "")
+    content = re.sub(r"https?://aib\.etf\.unsa\.ba(?=[\"'\s])", "", content)
+    content = content.replace("http://aib.etf.unsa.ba", ".")
+    content = content.replace("https://aib.etf.unsa.ba", ".")
+    return content
     return content
 
 
@@ -388,19 +390,19 @@ def extract_world(sql: str) -> None:
             {
                 "id": "home",
                 "name": "AIB - ETF Sarajevo",
-                "icon": "/uploads/2014/04/aib.png",
+                "icon": "uploads/2014/04/aib.png",
                 "size": 32,
             },
             {
                 "id": "research",
                 "name": "Research and Academic cooperation",
-                "icon": "/uploads/2014/04/marker_green.png",
+                "icon": "uploads/2014/04/marker_green.png",
                 "size": 24,
             },
             {
                 "id": "tempus",
                 "name": "Tempus Projects",
-                "icon": "/uploads/2014/06/marker_red.png",
+                "icon": "uploads/2014/06/marker_red.png",
                 "size": 24,
             },
         ],

@@ -19,7 +19,7 @@
 	document.title = 'Search: ' + query + ' | AIB';
 	status.textContent = 'Searching…';
 
-	fetch('/index.json')
+	fetch('index.json')
 		.then(function (response) { return response.json(); })
 		.then(function (pages) {
 			var needle = query.toLowerCase();

@@ -10,7 +10,7 @@
 				<h2 class="h6">Explore</h2>
 				<ul class="list-unstyled small mb-0">
 					{{ range site.Menus.main }}
-					<li class="mb-1"><a class="link-secondary text-decoration-none" href="{{ .URL }}">{{ .Name }}</a></li>
+					<li class="mb-1"><a class="link-secondary text-decoration-none" href="{{ .URL | relURL }}">{{ .Name }}</a></li>
 					{{ end }}
 				</ul>
 			</div>

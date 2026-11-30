@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="{{ site.BaseURL }}">
 <script>
 	(function () {
 		var key = 'aib-theme';
@@ -22,10 +23,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/img/favicon.png" sizes="any">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} feed" href="/index.xml">
-<link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
-{{ if .HasShortcode "world-map" }}<link rel="stylesheet" href="/leaflet/leaflet.css">{{ end }}
-<link rel="stylesheet" href="/css/site.css">
+<link rel="icon" href="{{ "img/favicon.png" | relURL }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} feed" href="{{ "index.xml" | relURL }}">
+<link rel="stylesheet" href="{{ "vendor/bootstrap/bootstrap.min.css" | relURL }}">
+<link rel="stylesheet" href="{{ "vendor/bootstrap-icons/bootstrap-icons.min.css" | relURL }}">
+{{ if .HasShortcode "world-map" }}<link rel="stylesheet" href="{{ "leaflet/leaflet.css" | relURL }}">{{ end }}
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
