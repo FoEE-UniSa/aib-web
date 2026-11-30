@@ -2,3 +2,4 @@ public/
 .hugo_build.lock
 
 __pycache__/
+static/images/posters/

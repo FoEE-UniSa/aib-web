@@ -9,6 +9,7 @@ University of Sarajevo.
 hugo server             # local preview
 hugo --minify           # production build -> public/
 python3 scripts/scholar.py  # refresh publications
+./scripts/posters.sh        # generate poster thumbnails
 ```
 
 ## Structure

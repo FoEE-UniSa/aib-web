@@ -24,6 +24,11 @@ jobs:
           python-version: "3.12"
       - run: python3 -m pip install beautifulsoup4 lxml pyyaml
       - run: python3 scripts/scholar.py
+      - name: Generate poster thumbnails
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          ./scripts/posters.sh
       - uses: actions/configure-pages@v5
       - uses: peaceiris/actions-hugo@v3
         with:

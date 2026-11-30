@@ -12,7 +12,13 @@ hugo --minify
 ```
 
 Output: `public/`. The GitHub Actions workflow refreshes publications from Google
-Scholar before building.
+Scholar and generates poster thumbnails before building.
+
+Local poster thumbnails:
+
+```sh
+./scripts/posters.sh
+```
 
 Manual publications refresh:
 

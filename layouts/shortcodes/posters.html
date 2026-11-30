@@ -1,7 +1,7 @@
 <div class="poster-list">
 	{{ range hugo.Data.posters }}
 	<article class="poster-item">
-		<div class="poster-thumb"><img src="{{ .thumbnail | relURL }}" alt="" loading="lazy"></div>
+		<div class="poster-thumb"><img src="{{ .thumbnail | relURL }}" alt="" loading="lazy" onerror="this.closest('.poster-thumb').remove()"></div>
 		<div class="poster-content">
 			<div class="poster-date">{{ .date }}</div>
 			<h2 class="poster-title"><a href="{{ .pdf | relURL }}" target="_blank" rel="noopener">{{ .title }}</a></h2>
