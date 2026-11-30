@@ -1,7 +1,6 @@
 :root {
 	--aib-accent: #38b7ee;
 	--aib-font-sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-	--aib-font-serif: "Noto Serif", Georgia, "Times New Roman", serif;
 	--bs-body-font-family: var(--aib-font-sans);
 	--bs-body-bg: #fcfbf8;
 	--bs-body-color: #232629;
@@ -37,17 +36,13 @@ body {
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6,
 .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
-	font-family: var(--aib-font-serif);
+	font-family: var(--aib-font-sans);
 	font-weight: 600;
 	letter-spacing: -0.01em;
 }
 
-.navbar-brand .fs-4 {
-	font-family: var(--aib-font-serif);
-}
-
 .publication-title {
-	font-family: var(--aib-font-serif);
+	font-family: var(--aib-font-sans);
 	font-weight: 600;
 	line-height: 1.35;
 }
