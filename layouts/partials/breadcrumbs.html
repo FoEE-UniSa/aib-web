@@ -1,0 +1,13 @@
+{{ if not .IsHome }}
+<nav aria-label="breadcrumb" class="container pt-3">
+	<ol class="breadcrumb small mb-0">
+		<li class="breadcrumb-item"><a href="/">Home</a></li>
+		{{ with .Parent }}
+		{{ if not .IsHome }}
+		<li class="breadcrumb-item"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+		{{ end }}
+		{{ end }}
+		<li class="breadcrumb-item active" aria-current="page">{{ .Title }}</li>
+	</ol>
+</nav>
+{{ end }}

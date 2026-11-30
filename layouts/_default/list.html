@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<div class="container py-4 py-lg-5">
+	<header class="mb-4 pb-3 border-bottom">
+		<h1 class="display-6 fw-bold mb-0">{{ .Title }}</h1>
+		{{ with .Description }}<p class="lead text-body-secondary mt-2 mb-0">{{ . }}</p>{{ end }}
+	</header>
+	{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+	{{ with .Pages }}
+	<ul class="list-group list-group-flush mt-4">
+		{{ range .ByTitle }}
+		<li class="list-group-item px-0">
+			<a class="text-decoration-none" href="{{ .RelPermalink }}">{{ .Title }}</a>
+		</li>
+		{{ end }}
+	</ul>
+	{{ end }}
+</div>
+{{ end }}

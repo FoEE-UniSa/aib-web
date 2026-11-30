@@ -1,0 +1,26 @@
+<footer class="border-top bg-body-tertiary mt-auto py-4">
+	<div class="container">
+		<div class="row gy-4">
+			<div class="col-lg-5">
+				<p class="fw-semibold mb-1">AIB</p>
+				<p class="small text-body-secondary mb-1">{{ site.Params.description }}</p>
+				<p class="small text-body-secondary mb-0">Faculty of Electrical Engineering, University of Sarajevo</p>
+			</div>
+			<div class="col-6 col-lg-3">
+				<h2 class="h6">Explore</h2>
+				<ul class="list-unstyled small mb-0">
+					{{ range site.Menus.main }}
+					<li class="mb-1"><a class="link-secondary text-decoration-none" href="{{ .URL }}">{{ .Name }}</a></li>
+					{{ end }}
+				</ul>
+			</div>
+			<div class="col-6 col-lg-4">
+				<h2 class="h6">Contact</h2>
+				<p class="small text-body-secondary mb-1">Zmaja od Bosne bb<br>71000 Sarajevo, Bosnia and Herzegovina</p>
+				<a class="small text-decoration-none" href="mailto:zikrija.avdagic@etf.unsa.ba">zikrija.avdagic@etf.unsa.ba</a>
+			</div>
+		</div>
+		<hr class="my-4">
+		<p class="small text-body-secondary mb-0">&copy; {{ now.Year }} AIB &middot; Faculty of Electrical Engineering, University of Sarajevo</p>
+	</div>
+</footer>

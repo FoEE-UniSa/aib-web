@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<div class="container py-4 py-lg-5">
+	<div class="row justify-content-center">
+		<div class="col-12">
+			<header class="mb-4 pb-3 border-bottom">
+				{{ with .Params.code }}<span class="badge bg-primary-subtle text-primary-emphasis mb-2">{{ . }}</span>{{ end }}
+				<h1 class="display-6 fw-bold mb-0">{{ .Title }}</h1>
+			</header>
+			{{ $src := "" }}
+			{{ with findRE `src="[^"]+"` .Content 1 }}
+			{{ $src = replaceRE `^src="|"$` "" (index . 0) }}
+			{{ end }}
+			{{ with $src }}
+			<div class="alert bg-body-tertiary border d-flex gap-2" role="note">
+				<i class="bi bi-info-circle" aria-hidden="true"></i>
+				<div>This project document is embedded from Google Docs. If it does not load, <a href="{{ . }}" target="_blank" rel="noopener">open it in a new tab</a>.</div>
+			</div>
+			{{ end }}
+			<div class="prose prose-wide project-document">{{ .Content }}</div>
+			<p class="mt-4"><a class="link-secondary text-decoration-none" href="/projects/"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to projects</a></p>
+		</div>
+	</div>
+</div>
+{{ end }}

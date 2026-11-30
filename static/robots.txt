@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aib.etf.unsa.ba/sitemap.xml

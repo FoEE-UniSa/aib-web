@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<div class="container py-4 py-lg-5">
+	<div class="row justify-content-center">
+		<div class="col-lg-10 col-xl-9">
+			<header class="mb-4 pb-3 border-bottom">
+				<h1 class="display-6 fw-bold mb-2">{{ .Title }}</h1>
+				{{ if not .Date.IsZero }}<p class="text-body-secondary mb-0"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>{{ end }}
+			</header>
+			<div class="prose">{{ .Content }}</div>
+			<p class="mt-4"><a class="link-secondary text-decoration-none" href="/news/"><i class="bi bi-arrow-left" aria-hidden="true"></i> All news</a></p>
+		</div>
+	</div>
+</div>
+{{ end }}

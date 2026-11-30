@@ -1,0 +1,31 @@
+{{ $current := .RelPermalink }}
+{{ $isHome := .IsHome }}
+<nav class="navbar navbar-expand-lg sticky-top bg-body-tertiary border-bottom" aria-label="Main navigation">
+	<div class="container">
+		<a class="navbar-brand d-flex align-items-baseline gap-2" href="/" aria-label="AIB home">
+			<span class="fw-bold fs-4">AIB</span>
+			<span class="d-none d-md-inline small text-body-secondary">Laboratory</span>
+		</a>
+		<div class="d-flex align-items-center gap-1 order-lg-3">
+			<a class="btn btn-outline-secondary btn-sm" href="/search/" aria-label="Search">
+				<i class="bi bi-search" aria-hidden="true"></i>
+			</a>
+			<button id="theme-toggle" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+				<i class="bi bi-moon-stars" aria-hidden="true"></i>
+			</button>
+			<button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+		</div>
+		<div class="collapse navbar-collapse order-lg-2" id="mainNav">
+			<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+				{{ range site.Menus.main }}
+				{{ $active := or (eq $current .URL) (and $isHome (eq .URL "/")) (and (eq .URL "/") (eq $current "/about/")) (and (eq .URL "/projects/") (eq $.Section "projects")) (and (eq .URL "/people/") (eq $.Section "people")) (and (eq .URL "/projects/posters/") (eq $.Section "posters")) (and (eq .URL "/news/") (eq $.Section "news")) }}
+				<li class="nav-item">
+					<a class="nav-link{{ if $active }} active{{ end }}" href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+				</li>
+				{{ end }}
+			</ul>
+		</div>
+	</div>
+</nav>

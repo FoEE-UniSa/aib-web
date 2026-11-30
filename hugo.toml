@@ -1,0 +1,62 @@
+baseURL = "https://aib.etf.unsa.ba/"
+locale = "en-US"
+title = "AIB"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Laboratory for Fusion of Artificial intelligence to Bioinformatics and Biomedical Engineering"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[[menus.main]]
+  identifier = "41"
+  name = "About"
+  url = "/"
+  weight = 1
+
+[[menus.main]]
+  identifier = "113"
+  name = "AIB in the World"
+  url = "/aib-in-world/"
+  weight = 2
+
+[[menus.main]]
+  identifier = "42"
+  name = "Projects"
+  url = "/projects/"
+  weight = 3
+
+[[menus.main]]
+  identifier = "63"
+  name = "Posters"
+  url = "/projects/posters/"
+  weight = 4
+
+[[menus.main]]
+  identifier = "44"
+  name = "People"
+  url = "/people/"
+  weight = 5
+
+[[menus.main]]
+  identifier = "45"
+  name = "Courses"
+  url = "/courses/"
+  weight = 6
+
+[[menus.main]]
+  identifier = "news"
+  name = "News"
+  url = "/news/"
+  weight = 7
+
+[[menus.main]]
+  identifier = "46"
+  name = "Contact"
+  url = "/contact/"
+  weight = 8

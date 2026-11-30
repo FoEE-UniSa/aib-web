@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<div class="container py-4 py-lg-5">
+	<div class="row justify-content-center">
+		<div class="col-lg-8">
+			<header class="mb-4 pb-3 border-bottom">
+				<h1 class="display-6 fw-bold mb-0">Search</h1>
+			</header>
+			<form id="search-form" method="get" action="/search/" role="search" class="mb-4">
+				<label class="form-label" for="s">Search the site</label>
+				<div class="input-group">
+					<input class="form-control" type="search" id="s" name="s" autocomplete="off">
+					<button class="btn btn-primary" type="submit"><i class="bi bi-search me-1" aria-hidden="true"></i>Search</button>
+				</div>
+			</form>
+			<p id="search-status" class="text-body-secondary" aria-live="polite"></p>
+			<div id="search-results"></div>
+			<noscript>
+				<div class="alert alert-warning">JavaScript is required to search this site.</div>
+			</noscript>
+		</div>
+	</div>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="/js/search.js"></script>
+{{ end }}

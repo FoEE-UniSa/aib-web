@@ -1,0 +1,14 @@
+{{- $pages := slice -}}
+{{- range site.Pages -}}
+{{- if in (slice "page" "section") .Kind -}}
+{{- if not (in (slice "/search/" "/gallery/" "/404.html") .RelPermalink) -}}
+{{- $pages = $pages | append . -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+[
+{{- range $i, $p := $pages }}
+{{- if $i }},{{ end }}
+{"title": {{ $p.Title | jsonify }}, "url": {{ $p.RelPermalink | jsonify }}, "text": {{ $p.Plain | jsonify }}}
+{{- end }}
+]

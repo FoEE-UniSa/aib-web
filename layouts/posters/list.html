@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<div class="container py-4 py-lg-5">
+	<header class="mb-4 pb-3 border-bottom">
+		<h1 class="display-6 fw-bold mb-0">{{ .Title }}</h1>
+	</header>
+	<div class="prose{{ if .Params.wide }} prose-wide{{ end }} posters-page">{{ .Content }}</div>
+</div>
+{{ end }}

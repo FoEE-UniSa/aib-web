@@ -1,0 +1,92 @@
+<div class="map-wrap">
+	<div id="map_canvas" role="region" aria-label="Map of AIB research and academic collaborations"></div>
+</div>
+
+<details class="map-locations mt-3">
+	<summary>List of locations</summary>
+	{{ range hugo.Data.world.categories }}
+	{{ $category := . }}
+	{{ $locations := where hugo.Data.world.locations "cat" $category.id }}
+	{{ with $locations }}
+	<h2 class="h6 mt-3">{{ $category.name }}</h2>
+	<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-3">
+		{{ range . }}
+		<li class="col">
+			<strong>{{ .name }}</strong>
+			{{ with .title }}<br>{{ . | safeHTML }}{{ end }}
+			{{ if .year }}<br><small class="text-body-secondary">{{ .year }}{{ with .support }} &middot; {{ . | safeHTML }}{{ end }}</small>{{ end }}
+		</li>
+		{{ end }}
+	</ul>
+	{{ end }}
+	{{ end }}
+</details>
+
+<script src="/leaflet/leaflet.js"></script>
+<script>
+(function () {
+	'use strict';
+	var data = {{ hugo.Data.world | jsonify | safeJS }};
+	var canvas = document.getElementById('map_canvas');
+	if (!canvas || typeof L === 'undefined') {
+		return;
+	}
+
+	var map = L.map(canvas, { scrollWheelZoom: false }).setView([42.09, -39.75], 2);
+
+	var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+		maxZoom: 19
+	});
+	tiles.addTo(map);
+
+	var icons = {};
+	data.categories.forEach(function (category) {
+		icons[category.id] = L.icon({
+			iconUrl: category.icon,
+			iconSize: [category.size, category.size],
+			iconAnchor: [category.size / 2, category.size / 2],
+			popupAnchor: [0, -category.size / 2]
+		});
+	});
+
+	data.locations.forEach(function (location) {
+		var marker = L.marker([location.lat, location.lon], {
+			icon: icons[location.cat],
+			title: location.name,
+			alt: location.name,
+			keyboard: true
+		}).addTo(map);
+
+		var html = '<strong>' + location.name + '</strong>';
+		if (location.title) {
+			html += '<br>' + location.title;
+		}
+		if (location.year || location.support) {
+			html += '<br><small>' + [location.year, location.support].filter(Boolean).join(' &middot; ') + '</small>';
+		}
+		marker.bindPopup(html);
+	});
+
+	var legend = L.control({ position: 'bottomright' });
+	legend.onAdd = function () {
+		var box = L.DomUtil.create('div', 'map-legend');
+		box.setAttribute('role', 'group');
+		box.setAttribute('aria-label', 'Map legend');
+		data.categories.forEach(function (category) {
+			var row = document.createElement('div');
+			row.className = 'map-legend-row';
+			var image = document.createElement('img');
+			image.src = category.icon;
+			image.alt = '';
+			image.width = 16;
+			image.height = 16;
+			row.appendChild(image);
+			row.appendChild(document.createTextNode(' ' + category.name));
+			box.appendChild(row);
+		});
+		return box;
+	};
+	legend.addTo(map);
+})();
+</script>
