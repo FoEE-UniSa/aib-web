@@ -1,6 +1,18 @@
 {{ define "main" }}
 {{ partial "breadcrumbs.html" . }}
 {{ $pubs := hugo.Data.publications }}
+{{ $slugs := slice }}
+{{ range $pubs }}{{ range .people }}{{ $slugs = $slugs | append . }}{{ end }}{{ end }}
+{{ $slugs = $slugs | uniq | sort }}
+{{ $people := slice }}
+{{ range $slugs }}
+{{ $name := . }}
+{{ with site.GetPage (printf "/people/%s" .) }}{{ $name = .Title }}{{ end }}
+{{ $people = $people | append (dict "slug" . "name" $name) }}
+{{ end }}
+{{ $people = sort $people "name" }}
+{{ $names := dict }}
+{{ range $people }}{{ $names = merge $names (dict .slug .name) }}{{ end }}
 <div class="container py-4 py-lg-5">
 	<div class="row justify-content-center">
 		<div class="col-lg-10">
@@ -9,21 +21,38 @@
 				{{ with .Description }}<p class="lead text-body-secondary mt-2 mb-0">{{ . }}</p>{{ end }}
 			</header>
 			<div class="prose mb-4">{{ .Content }}</div>
-			<div class="mb-3">
-				<label class="form-label" for="pub-filter">Filter publications</label>
-				<input class="form-control" id="pub-filter" type="search" placeholder="Author, title, year...">
+			<div class="row g-3 mb-3">
+				<div class="col-md-7">
+					<label class="form-label" for="pub-filter">Filter publications</label>
+					<input class="form-control" id="pub-filter" type="search" placeholder="Title, author, venue, year...">
+				</div>
+				<div class="col-md-5">
+					<label class="form-label" for="pub-person">Member</label>
+					<select class="form-select" id="pub-person">
+						<option value="">All members</option>
+						{{ range $people }}<option value="{{ .slug }}">{{ .name }}</option>{{ end }}
+					</select>
+				</div>
 			</div>
-			<p id="pub-count" class="text-body-secondary small" aria-live="polite">{{ len $pubs }} selected publications</p>
+			<p id="pub-count" class="text-body-secondary small" aria-live="polite">{{ len $pubs }} publications</p>
 			<ul class="list-unstyled" id="pub-list">
 				{{ range $pubs }}
-				<li class="mb-4 pb-3 border-bottom" data-publication>
+				<li class="mb-4 pb-3 border-bottom" data-publication data-people="{{ delimit .people " " }}">
 					<div class="d-flex align-items-start gap-2">
 						{{ with .year }}<span class="badge bg-secondary-subtle text-secondary-emphasis mt-1">{{ . }}</span>{{ end }}
 						<div>
-							<p class="mb-1">{{ .citation }}</p>
-							<p class="small text-body-secondary mb-0">
-								{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">Link <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a> &middot; {{ end }}
-								<a href="{{ printf "people/%s/" .slug | relURL }}">{{ .person }}</a>
+							<p class="mb-1">
+								{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+							</p>
+							<p class="small text-body-secondary mb-1">
+								{{ .authors }}{{ with .venue }} &middot; {{ . }}{{ end }}{{ with .year }} &middot; {{ . }}{{ end }}{{ with .cited_by }} &middot; cited by {{ . }}{{ end }}
+							</p>
+							<p class="small mb-0">
+								{{ range .people }}
+								{{ $slug := . }}
+								{{ $name := index $names $slug }}
+								{{ with $name }}<a class="badge bg-primary-subtle text-primary-emphasis text-decoration-none me-1 mb-1" href="{{ printf "people/%s/" $slug | relURL }}">{{ . }}</a>{{ end }}
+								{{ end }}
 							</p>
 						</div>
 					</div>
@@ -36,20 +65,32 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 	var input = document.getElementById('pub-filter');
-	if (!input) return;
-	var items = Array.prototype.slice.call(document.querySelectorAll('[data-publication]'));
+	var select = document.getElementById('pub-person');
 	var count = document.getElementById('pub-count');
+	if (!input || !select || !count) return;
+	var items = Array.prototype.slice.call(document.querySelectorAll('[data-publication]'));
 	var total = items.length;
-	input.addEventListener('input', function () {
+	var params = new URLSearchParams(window.location.search);
+	if (params.get('person')) select.value = params.get('person');
+
+	function apply() {
 		var query = input.value.trim().toLowerCase();
+		var person = select.value;
 		var shown = 0;
 		items.forEach(function (item) {
-			var match = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+			var people = (item.dataset.people || '').split(' ');
+			var textOk = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+			var personOk = !person || people.indexOf(person) !== -1;
+			var match = textOk && personOk;
 			item.hidden = !match;
 			if (match) shown++;
 		});
-		count.textContent = query ? shown + ' of ' + total + ' selected publications' : total + ' selected publications';
-	});
+		count.textContent = (query || person) ? shown + ' of ' + total + ' publications' : total + ' publications';
+	}
+
+	input.addEventListener('input', apply);
+	select.addEventListener('change', apply);
+	apply();
 });
 </script>
 {{ end }}

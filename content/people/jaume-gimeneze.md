@@ -1,6 +1,7 @@
 ---
 title: Jaume Gimeneze
 url: /people/jaume-gimeneze/
+slug: jaume-gimeneze
 description: Jaume Gimeneze - Telecommunications Engineer at the AIB laboratory.
 group: research-staff
 role: Telecommunications Engineer

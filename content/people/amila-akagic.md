@@ -1,6 +1,7 @@
 ---
 title: Amila Akagić
 url: /people/amila-akagic/
+slug: amila-akagic
 description: Amila Akagić - Professor at the AIB laboratory.
 group: research-staff
 role: Professor
@@ -18,9 +19,3 @@ links:
 ---
 
 <strong>Research areas:</strong> Current research emphasis is heterogeneous computing, which is a computing model where one or more general-purpose processors are accelerated by one or more special-purpose co-processors. I have active research in the architectures, synthesis tools, and applications of reconfigurable hardware (specifically, FPGAs)
-
-<strong>Selected references:</strong>
-
-- (journal) Akagic Amila and Hideharu Amano, Design and implementation of IP-based iSCSI Offload Engine on an FPGA, IPSJ Transactions on System LSI Design Methodology (TSLDM11), Vol. 6, No. 1, pp.112-121, Aug 2013.
-- (journal) Akagic Amila and Hideharu Amano, High-Speed Fully-Adaptable CRC Accelerators, IEICE TRANS. INF. & SYST., Vol. E96, No. 6, pp.1299-1308, Jun 2013.
-- Akagic Amila and Hideharu Amano, A study of adaptable co-processors for Cyclic Redundancy Check on an FPGA, International Conference on Field- Programmable Technology (FPT), 2012, pp. 119 – 124, Dec 2012, Seoul, (South) Korea

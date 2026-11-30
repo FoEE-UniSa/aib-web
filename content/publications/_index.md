@@ -1,7 +1,7 @@
 ---
 title: "Publications"
 url: "/publications/"
-description: "Selected publications by AIB members."
+description: "Publications by AIB members."
 ---
 
-Selected references from the profiles of AIB members. Full publication lists are available on the members' Google Scholar profiles. The list is compiled from the archived AIB website and may be incomplete.
+Publications indexed from the Google Scholar profiles of AIB members. The list is cached in the repository and refreshed by a scheduled workflow. Selected references for members without a Scholar profile are shown on their profile pages.

@@ -319,6 +319,21 @@ def content_markdown(heading: Tag, keys: list[str]) -> str:
     return md.strip()
 
 
+def parse_references(text: str) -> list[str]:
+    text = re.sub(r"\s+-\s+(?=[A-ZČĆŠŽĐ(])", "\n- ", text)
+    bullets = re.findall(r"^-\s+(.+)$", text, re.M)
+    if not bullets and text.strip():
+        bullets = [text]
+    refs = []
+    for bullet in bullets:
+        bullet = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", bullet)
+        bullet = re.sub(r"<[^>]+>", " ", bullet)
+        bullet = re.sub(r"\s+", " ", bullet).strip().strip("-").strip()
+        if bullet:
+            refs.append(bullet)
+    return refs
+
+
 def make_summary(body: str) -> str:
     if "<strong>Research areas:</strong>" in body:
         text = body.split("<strong>Research areas:</strong>", 1)[1]
@@ -332,7 +347,7 @@ def make_summary(body: str) -> str:
     return text
 
 
-def add_person(page: dict, soup: BeautifulSoup, keys: list[str]) -> None:
+def add_person(page: dict, soup: BeautifulSoup, keys: list[str]) -> list[str]:
     heading = None
     for h3 in soup.find_all("h3"):
         if page["key"].lower() in norm(h3.get_text(" ", strip=True)).lower():
@@ -341,12 +356,20 @@ def add_person(page: dict, soup: BeautifulSoup, keys: list[str]) -> None:
     if heading is None:
         raise SystemExit(f"heading not found: {page['key']}")
 
-    body = content_markdown(heading, keys)
+    md = content_markdown(heading, keys)
+    marker = "<strong>Selected references:</strong>"
+    if marker in md:
+        body, refs_text = md.split(marker, 1)
+        refs = parse_references(refs_text)
+    else:
+        body, refs = md, []
+    body = body.strip()
     photo = page.get("photo") or person_photo(heading, "")
 
     front: dict[str, object] = {
         "title": page["name"],
         "url": f"/people/{page['slug']}/",
+        "slug": page["slug"],
         "description": f"{page['name']} - {page['role']} at the AIB laboratory.",
         "group": page["group"],
         "role": page["role"],
@@ -364,7 +387,8 @@ def add_person(page: dict, soup: BeautifulSoup, keys: list[str]) -> None:
     path = os.path.join(CONTENT, f"{page['slug']}.md")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("---\n" + front_text + "---\n\n" + body + "\n")
-    print(f"people: {page['slug']} ({len(body)} chars)")
+    print(f"people: {page['slug']} ({len(body)} chars, {len(refs)} refs)")
+    return refs
 
 
 def main() -> None:
@@ -378,8 +402,33 @@ def main() -> None:
     keys = [person["key"] for person in PEOPLE]
 
     os.makedirs(CONTENT, exist_ok=True)
+    legacy: list[dict] = []
     for person in PEOPLE:
-        add_person(person, soup, keys)
+        refs = add_person(person, soup, keys)
+        for citation in refs:
+            years = re.findall(r"\b(?:19|20)\d{2}\b", citation)
+            url_match = re.search(r"https?://[^\s)]+", citation)
+            url = url_match.group(0).rstrip(".,;") if url_match else ""
+            if url_match:
+                tail = citation[url_match.end():]
+                if tail.startswith(" ") and len(tail) > 1 and tail[1].islower():
+                    url = ""
+            legacy.append(
+                {
+                    "citation": citation,
+                    "person": person["name"],
+                    "slug": person["slug"],
+                    "weight": person["weight"],
+                    "year": years[-1] if years else "",
+                    "url": url,
+                }
+            )
+    legacy.sort(key=lambda item: (-int(item["year"] or 0), item["weight"], item["citation"]))
+    data_dir = os.path.join(extract.ROOT, "data")
+    os.makedirs(data_dir, exist_ok=True)
+    with open(os.path.join(data_dir, "legacy_publications.yaml"), "w", encoding="utf-8") as fh:
+        yaml.safe_dump(legacy, fh, allow_unicode=True, sort_keys=False, default_flow_style=False)
+    print(f"legacy publications: {len(legacy)}")
 
     group_image = soup.find("img", alt="people")
     image_src = extract.rewrite_urls(group_image.get("src", "")) if group_image else ""

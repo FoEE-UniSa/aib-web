@@ -65,17 +65,38 @@ The body uses two labels:
 - Citation two.
 ```
 
-## Add a publication
+## Add or refresh a publication
 
-Publications are compiled automatically from the `Selected references` lists
-on People pages:
+Publications are fetched from Google Scholar profiles and cached in
+`data/scholar.yaml`. The normalized list is `data/publications.yaml`.
+
+```sh
+make scholar   # refresh the Scholar cache + rebuild normalized data
+```
+
+Google Scholar has no API and may block automated requests, so the refresh is a
+maintenance/scheduled job, not part of the deploy build.
+
+To add a publication that is missing from Scholar, add it to
+`data/manual_publications.yaml`:
+
+```yaml
+- title: "Paper title"
+  authors: "A. Author, B. Author"
+  venue: "Conference or journal"
+  year: 2024
+  cited_by: 0
+  url: "https://doi.org/..."
+  people: ["samir-omanovic"]
+```
+
+Then run:
 
 ```sh
 python3 scripts/build_publications.py
 ```
 
-Add the citation as a bullet under `Selected references` on the person page,
-then run the command. The Publications page reads `data/publications.yaml`.
+Person pages automatically show the publications assigned to their slug.
 
 ## Add or edit a project
 
@@ -105,8 +126,9 @@ python3 scripts/optimize_media.py
 ## Build and check
 
 ```sh
-make build   # hugo --minify -> public/
-make check   # internal links, HTML validation
+make build     # hugo --minify -> public/
+make check     # internal links, HTML validation
+make scholar   # refresh Google Scholar publication cache
 ```
 
 `make check` needs Node.js and runs `npm ci`? Install the tooling once with:

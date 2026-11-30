@@ -3,6 +3,10 @@
 build:
 	hugo --minify
 
+scholar:
+	python3 scripts/fetch_scholar.py
+	python3 scripts/build_publications.py
+
 serve:
 	hugo server
 

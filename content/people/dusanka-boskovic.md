@@ -1,6 +1,7 @@
 ---
 title: Dušanka Bošković
 url: /people/dusanka-boskovic/
+slug: dusanka-boskovic
 description: Dušanka Bošković - Professor at the AIB laboratory.
 group: research-staff
 role: Professor
@@ -18,9 +19,3 @@ links:
 ---
 
 <strong>Research areas:</strong> An advanced understanding of software development life cycle, including analysis, design, implementation, testing and software quality assurance. Practical understanding of the feasibility and complexity of informatics problems. Experience in selection of appropriate process models for software development projects and familiarity with the appropriate solution pattern. Have the benefit of communicating and working in a team comprising members with different professional background.
-
-<strong>Selected references:</strong>
-
-- Boskovic, D; Avdagic, Z.; Cloning Fuzzy Inference System Component Behaviour with an Artificial Neural Network Component; MIPRO 2013 - 36th International Convention, Opatija, Croatia, May, 2013.
-- Boskovic, D; Borovina, N.; Heuristic Evaluation in the Human Computer Interaction Course; MIPRO 2013 - 36th International Convention, Opatija, Croatia, May, 2013.
-- Boskovic D., Avdagic Z., Besic I., Object-oriented integrated approach for the design of scalable ECG systems, MIE, volume 150 of Studies in Health Technology and Informatics,IOS Press, 2009.

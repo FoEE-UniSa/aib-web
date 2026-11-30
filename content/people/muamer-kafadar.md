@@ -1,6 +1,7 @@
 ---
 title: Muamer Kafadar
 url: /people/muamer-kafadar/
+slug: muamer-kafadar
 description: Muamer Kafadar - Research Assistant at the AIB laboratory.
 group: research-staff
 role: Research Assistant

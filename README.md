@@ -8,12 +8,15 @@ This repository contains the generated Markdown, media and Hugo templates. The
 WordPress SQL dump is **not** committed; the migration scripts are only needed
 when re-extracting from the archive.
 
+Agent and contributor instructions: `AGENTS.md` and `docs/EDITING.md`.
+
 ## Build
 
 ```sh
 npm ci         # once, for HTML validation
 make build     # hugo --minify
 make check     # internal links + HTML validation
+make scholar   # refresh Google Scholar publication cache
 ```
 
 Output is written to `public/`. The GitHub Actions workflow
@@ -29,6 +32,7 @@ Only needed when re-extracting from `../ARCH/aibdb.sql`:
 ```sh
 python3 scripts/extract.py          # pages + uploads + data/world.json
 python3 scripts/split_people.py     # one Markdown page per person
+python3 scripts/fetch_scholar.py    # optional: refresh Scholar cache
 python3 scripts/build_publications.py
 python3 scripts/prune_media.py      # remove unreferenced media
 python3 scripts/optimize_media.py   # resize/compress large images
@@ -55,8 +59,11 @@ content/
   publications/      section index built from data/publications.yaml
   news/              empty news content type, ready for posts
 data/
-  world.json         map categories and locations
-  publications.yaml  generated from the People references
+  world.json                map categories and locations
+  scholar.yaml              cached Google Scholar profiles
+  publications.yaml         normalized publications
+  legacy_publications.yaml  selected references from the archive
+  manual_publications.yaml   optional manual publications
 layouts/             Hugo templates
 static/              CSS, JS, Bootstrap, Bootstrap Icons, Leaflet, media
 scripts/             migration, publication and media maintenance scripts
@@ -78,7 +85,9 @@ URLs from the old site are preserved through `url` front matter.
 - Projects, People, Posters and Publications are Hugo sections/content types.
 - People are split into individual pages with photo, role, research areas,
   selected references and verified profile links.
-- Publications are compiled from the selected references on People pages.
+- Publications are indexed from Google Scholar profiles, normalized,
+  deduplicated and distributed to people by author matching. The cache is
+  refreshed by a scheduled workflow (`make scholar` locally).
 - Archived project pages explain that the original Google Docs are unavailable
   and link to a Google Scholar title search instead of showing a dead embed.
 - News is an empty content type. Add `content/news/<slug>.md` with `date`,

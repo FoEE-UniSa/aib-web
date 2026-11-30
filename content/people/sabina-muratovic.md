@@ -1,6 +1,7 @@
 ---
 title: Sabina Muratović
 url: /people/sabina-muratovic/
+slug: sabina-muratovic
 description: Sabina Muratović - Research Assistant at the AIB laboratory.
 group: research-staff
 role: Research Assistant

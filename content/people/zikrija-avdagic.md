@@ -1,6 +1,7 @@
 ---
 title: Zikrija Avdagić
 url: /people/zikrija-avdagic/
+slug: zikrija-avdagic
 description: Zikrija Avdagić - Professor and head of the AIB research group at the
   AIB laboratory.
 group: leadership
