@@ -1,9 +1,9 @@
 ---
 title: Amila Akagić
 url: /people/amila-akagic/
-description: Amila Akagić - Assistant Professor at the AIB laboratory.
+description: Amila Akagić - Professor at the AIB laboratory.
 group: research-staff
-role: Assistant Professor
+role: Professor
 photo: /uploads/2014/06/amila_akagic.png
 photo_alt: Amila Akagić
 weight: 7

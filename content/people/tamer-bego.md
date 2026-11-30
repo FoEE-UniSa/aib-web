@@ -1,9 +1,9 @@
 ---
 title: Tamer Bego
 url: /people/tamer-bego/
-description: Tamer Bego - Associate Professor at the AIB laboratory.
+description: Tamer Bego - Professor at the AIB laboratory.
 group: research-staff
-role: Associate Professor
+role: Professor
 photo: /uploads/2014/06/tamer_bego.jpg
 photo_alt: Tamer Bego
 weight: 11

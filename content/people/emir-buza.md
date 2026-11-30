@@ -1,9 +1,9 @@
 ---
 title: Emir Buza
 url: /people/emir-buza/
-description: Emir Buza - Assistant Professor at the AIB laboratory.
+description: Emir Buza - Associate Professor at the AIB laboratory.
 group: research-staff
-role: Assistant Professor
+role: Associate Professor
 photo: /uploads/2014/06/emir_buza.jpg
 photo_alt: Emir Buza
 weight: 4

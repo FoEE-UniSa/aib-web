@@ -30,6 +30,24 @@ jobs:
           hugo-version: "0.165.0"
           extended: true
 
+      - name: Build for checks
+        run: hugo --destination public-check
+
+      - name: Check internal links
+        run: python3 scripts/check_site.py public-check
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install validation tools
+        run: npm ci
+
+      - name: Validate HTML
+        run: npx html-validate "public-check/**/*.html"
+
       - name: Build
         run: hugo --minify
 

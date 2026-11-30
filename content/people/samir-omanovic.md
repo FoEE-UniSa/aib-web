@@ -1,9 +1,9 @@
 ---
 title: Samir Omanović
 url: /people/samir-omanovic/
-description: Samir Omanović - Associate Professor at the AIB laboratory.
+description: Samir Omanović - Professor at the AIB laboratory.
 group: research-staff
-role: Associate Professor
+role: Professor
 photo: /uploads/2014/06/samir_omanovic.jpg
 photo_alt: Samir Omanović
 weight: 2

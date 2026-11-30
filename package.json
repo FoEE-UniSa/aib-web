@@ -1,0 +1,11 @@
+{
+  "name": "aib-web",
+  "private": true,
+  "scripts": {
+    "check:links": "python3 scripts/check_site.py public-check",
+    "check:html": "html-validate \"public-check/**/*.html\""
+  },
+  "devDependencies": {
+    "html-validate": "^9.7.1"
+  }
+}

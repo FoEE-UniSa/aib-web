@@ -1,5 +1,5 @@
 <div class="map-wrap">
-	<div id="map_canvas" role="region" aria-label="Map of AIB research and academic collaborations"></div>
+	<section id="map_canvas" aria-label="Map of AIB research and academic collaborations"></section>
 </div>
 
 <details class="map-locations mt-3">
@@ -13,8 +13,8 @@
 		{{ range . }}
 		<li class="col">
 			<strong>{{ .name }}</strong>
-			{{ with .title }}<br>{{ . | safeHTML }}{{ end }}
-			{{ if .year }}<br><small class="text-body-secondary">{{ .year }}{{ with .support }} &middot; {{ . | safeHTML }}{{ end }}</small>{{ end }}
+			{{ with .title }}<br>{{ . }}{{ end }}
+			{{ if .year }}<br><small class="text-body-secondary">{{ .year }}{{ with .support }} &middot; {{ . }}{{ end }}</small>{{ end }}
 		</li>
 		{{ end }}
 	</ul>

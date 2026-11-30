@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+{{ $pubs := hugo.Data.publications }}
+<div class="container py-4 py-lg-5">
+	<div class="row justify-content-center">
+		<div class="col-lg-10">
+			<header class="mb-4 pb-3 border-bottom">
+				<h1 class="display-6 fw-bold mb-0">{{ .Title }}</h1>
+				{{ with .Description }}<p class="lead text-body-secondary mt-2 mb-0">{{ . }}</p>{{ end }}
+			</header>
+			<div class="prose mb-4">{{ .Content }}</div>
+			<div class="mb-3">
+				<label class="form-label" for="pub-filter">Filter publications</label>
+				<input class="form-control" id="pub-filter" type="search" placeholder="Author, title, year...">
+			</div>
+			<p id="pub-count" class="text-body-secondary small" aria-live="polite">{{ len $pubs }} selected publications</p>
+			<ul class="list-unstyled" id="pub-list">
+				{{ range $pubs }}
+				<li class="mb-4 pb-3 border-bottom" data-publication>
+					<div class="d-flex align-items-start gap-2">
+						{{ with .year }}<span class="badge bg-secondary-subtle text-secondary-emphasis mt-1">{{ . }}</span>{{ end }}
+						<div>
+							<p class="mb-1">{{ .citation }}</p>
+							<p class="small text-body-secondary mb-0">
+								{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">Link <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a> &middot; {{ end }}
+								<a href="{{ printf "people/%s/" .slug | relURL }}">{{ .person }}</a>
+							</p>
+						</div>
+					</div>
+				</li>
+				{{ end }}
+			</ul>
+		</div>
+	</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+	var input = document.getElementById('pub-filter');
+	if (!input) return;
+	var items = Array.prototype.slice.call(document.querySelectorAll('[data-publication]'));
+	var count = document.getElementById('pub-count');
+	var total = items.length;
+	input.addEventListener('input', function () {
+		var query = input.value.trim().toLowerCase();
+		var shown = 0;
+		items.forEach(function (item) {
+			var match = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+			item.hidden = !match;
+			if (match) shown++;
+		});
+		count.textContent = query ? shown + ' of ' + total + ' selected publications' : total + ' selected publications';
+	});
+});
+</script>
+{{ end }}

@@ -1,0 +1,45 @@
+{{ if .IsHome }}
+{{ $org := dict
+  "@context" "https://schema.org"
+  "@type" "ResearchOrganization"
+  "name" "AIB - Laboratory for Fusion of Artificial Intelligence to Bioinformatics and Biomedical Engineering"
+  "alternateName" "AIB"
+  "url" (site.BaseURL)
+  "logo" ("img/aib_logo.png" | absURL)
+  "description" (site.Params.description)
+  "email" "zikrija.avdagic@etf.unsa.ba"
+  "address" (dict
+    "@type" "PostalAddress"
+    "streetAddress" "Zmaja od Bosne bb"
+    "postalCode" "71000"
+    "addressLocality" "Sarajevo"
+    "addressCountry" "BA"
+  )
+  "parentOrganization" (dict
+    "@type" "CollegeOrUniversity"
+    "name" "University of Sarajevo, Faculty of Electrical Engineering"
+    "url" "https://www.etf.unsa.ba/"
+  )
+}}
+<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
+{{ else if and (eq .Type "people") .IsPage }}
+{{ $image := "" }}
+{{ with .Params.photo }}{{ $image = . | absURL }}{{ end }}
+{{ $sameAs := slice }}
+{{ range .Params.links }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{ $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" .Title
+  "jobTitle" .Params.role
+  "url" .Permalink
+  "worksFor" (dict
+    "@type" "ResearchOrganization"
+    "name" "AIB - Laboratory for Fusion of Artificial Intelligence to Bioinformatics and Biomedical Engineering"
+    "url" (site.BaseURL)
+  )
+}}
+{{ if $image }}{{ $person = merge $person (dict "image" $image) }}{{ end }}
+{{ if $sameAs }}{{ $person = merge $person (dict "sameAs" $sameAs) }}{{ end }}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{ end }}

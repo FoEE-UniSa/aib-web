@@ -8,8 +8,8 @@ description: "Address, email and phone contacts of the AIB laboratory."
 
 **Email:** [zikrija.avdagic@etf.unsa.ba](mailto:zikrija.avdagic@etf.unsa.ba)
 
-**Mobile:** [+387 61 726 288](tel:+38761726288)
+**Mobile:** [+387&nbsp;61&nbsp;726&nbsp;288](tel:+38761726288)
 
-**Phone:** [+387 33 250 737](tel:+38733250737)
+**Phone:** [+387&nbsp;33&nbsp;250&nbsp;737](tel:+38733250737)
 
 **Fax:** +387 33 250 725

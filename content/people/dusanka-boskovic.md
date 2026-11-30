@@ -1,9 +1,9 @@
 ---
 title: Dušanka Bošković
 url: /people/dusanka-boskovic/
-description: Dušanka Bošković - Assistant Professor at the AIB laboratory.
+description: Dušanka Bošković - Professor at the AIB laboratory.
 group: research-staff
-role: Assistant Professor
+role: Professor
 photo: /uploads/2014/06/dusanka_boskovic.jpg
 photo_alt: Dušanka Bošković
 weight: 3

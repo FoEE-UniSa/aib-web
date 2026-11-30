@@ -94,9 +94,9 @@ CONTACT_MD = """\
 
 **Email:** [zikrija.avdagic@etf.unsa.ba](mailto:zikrija.avdagic@etf.unsa.ba)
 
-**Mobile:** [+387 61 726 288](tel:+38761726288)
+**Mobile:** [+387&nbsp;61&nbsp;726&nbsp;288](tel:+38761726288)
 
-**Phone:** [+387 33 250 737](tel:+38733250737)
+**Phone:** [+387&nbsp;33&nbsp;250&nbsp;737](tel:+38733250737)
 
 **Fax:** +387 33 250 725
 """
@@ -364,6 +364,9 @@ def extract_world(sql: str) -> None:
                 m2 = re.search(rf"{key}\s*:\s*(-?[0-9.]+)", obj)
                 if m2:
                     item[key] = float(m2.group(1))
+            for key in ("name", "year", "title", "support"):
+                if key in item and isinstance(item[key], str):
+                    item[key] = html.unescape(re.sub(r"<[^>]+>", "", item[key])).strip()
             items.append(item)
         return items
 
@@ -443,7 +446,11 @@ def build_pages() -> None:
                 pid,
                 (f"/{slug}/", f"projects/{slug}.md", "project"),
             )
-            body = patch_iframe(body_html, title)
+            document = ""
+            match = re.search(r'<iframe[^>]+src="([^"]+)"', body_html)
+            if match:
+                document = match.group(1)
+            body = ""
         elif pid in LAYOUT:
             url, out_path, kind = LAYOUT[pid]
             if pid == "19":
@@ -481,9 +488,12 @@ def build_pages() -> None:
             code = re.match(r"([A-Z]{1,3}\d{2})", title)
             if code:
                 front["code"] = code.group(1)
+            front["status"] = "archived"
+            if document:
+                front["document"] = document
         if pid in ("5", "9"):
             front["toc"] = True
-        if pid == MAP_PAGE or pid == "61" or pid in IFRAME_PAGES:
+        if pid == MAP_PAGE or pid == "61":
             front["wide"] = True
 
         body = add_noopener(body)

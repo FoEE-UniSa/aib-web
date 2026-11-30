@@ -11,28 +11,38 @@ when re-extracting from the archive.
 ## Build
 
 ```sh
-hugo --minify
+npm ci         # once, for HTML validation
+make build     # hugo --minify
+make check     # internal links + HTML validation
 ```
 
 Output is written to `public/`. The GitHub Actions workflow
-`.github/workflows/deploy.yml` builds the same output and deploys it to GitHub
+`.github/workflows/deploy.yml` builds, checks and deploys the site to GitHub
 Pages on every push to `main`.
+
+`docs/EDITING.md` explains how to add news, people, publications and projects.
 
 ## Migration from the WordPress archive
 
 Only needed when re-extracting from `../ARCH/aibdb.sql`:
 
 ```sh
-python3 scripts/extract.py       # pages + uploads + data/world.json
-python3 scripts/split_people.py  # one Markdown page per person
+python3 scripts/extract.py          # pages + uploads + data/world.json
+python3 scripts/split_people.py     # one Markdown page per person
+python3 scripts/build_publications.py
+python3 scripts/prune_media.py      # remove unreferenced media
+python3 scripts/optimize_media.py   # resize/compress large images
 hugo --minify
 ```
+
+`extract.py` copies all media from the archive, so run the prune and optimize
+scripts after it.
 
 Requirements: Python 3, Pandoc, `beautifulsoup4`, `PyYAML` and `lxml`.
 
 `scripts/extract.py` overwrites the migrated pages in `content/`. Do not run it
-again after editing content by hand. `content/zikrija-avdagic-cv.md` is
-maintained manually.
+again after editing content by hand. `content/zikrija-avdagic-cv.md` and the
+publications data are maintained separately.
 
 ## Structure
 
@@ -40,13 +50,17 @@ maintained manually.
 content/
   about.md, contact.md, courses.md, aib-in-world.md, ...
   people/            section index + one Markdown page per person
-  projects/          section + one page per project
+  projects/          section + archived project pages
   posters/           section index
+  publications/      section index built from data/publications.yaml
   news/              empty news content type, ready for posts
-data/world.json      map categories and locations
+data/
+  world.json         map categories and locations
+  publications.yaml  generated from the People references
 layouts/             Hugo templates
 static/              CSS, JS, Bootstrap, Bootstrap Icons, Leaflet, media
-scripts/             WordPress SQL -> Markdown migration
+scripts/             migration, publication and media maintenance scripts
+docs/                editing guide
 ```
 
 URLs from the old site are preserved through `url` front matter.
@@ -61,11 +75,19 @@ URLs from the old site are preserved through `url` front matter.
 - Client-side site search at `/search/` using a generated `/index.json`.
 - AIB in the World map with Leaflet and OpenStreetMap tiles, with a text list of
   all locations as the accessible alternative.
-- Projects, People and Posters are Hugo sections/content types. People are split
-  into individual pages with photo, role, research areas, selected references
-  and verified profile links.
+- Projects, People, Posters and Publications are Hugo sections/content types.
+- People are split into individual pages with photo, role, research areas,
+  selected references and verified profile links.
+- Publications are compiled from the selected references on People pages.
+- Archived project pages explain that the original Google Docs are unavailable
+  and link to a Google Scholar title search instead of showing a dead embed.
 - News is an empty content type. Add `content/news/<slug>.md` with `date`,
   `title` and body; the list and home page pick it up automatically.
+- JSON-LD for the organization and people, Open Graph/Twitter metadata and a
+  1200×630 social preview image.
+- `security.txt` at `/.well-known/security.txt`.
+- GitHub Actions: link/HTML checks on pull requests and before every deploy;
+  Dependabot for actions and npm.
 
 ## Online references recovered
 
@@ -77,11 +99,18 @@ URLs from the old site are preserved through `url` front matter.
 - CV links: local CV for Zikrija Avdagić, external CVs for Tamer Bego and Orhan
   Lepara.
 
+## Media
+
+`static/uploads` contains only referenced media after
+`scripts/prune_media.py`; large images were resized/compressed with
+`scripts/optimize_media.py`. The remaining weight is mostly the original poster
+PDFs.
+
 ## Notes and known gaps
 
-- Project detail pages embed Google Docs documents from the original site. Some
-  of those documents have since been deleted by their owner; the page shows a
-  notice and a direct link.
+- The original project documents were hosted on Google Docs and are no longer
+  available. The project pages preserve the titles and codes, and link to a
+  Google Scholar search. Add real summaries when documentation is recovered.
 - The Gallery page was empty in the archive and is not linked from the main
   navigation.
 - Map tiles require internet access. No tile API key is used; OpenStreetMap
@@ -89,13 +118,8 @@ URLs from the old site are preserved through `url` front matter.
 - The site is configured for the custom domain `aib.etf.unsa.ba` (`static/CNAME`)
   and `hugo.toml`. The Actions build uses that `baseURL`; it does not override it
   with the GitHub Pages project URL.
-
-## Security
-
-The source archive (`ARCH/`) is compromised: it contains WSO/ALFA web shells,
-a Tiny File Manager backdoor and injected spam links. Only media files and
-database text were reused. Never deploy `ARCH/aib_etf_unsa_ba` or restore the
-old MySQL dump as-is.
+- The archive `ARCH/` is compromised (WSO/ALFA shells, Tiny File Manager,
+  injected spam). Only media and database text were reused. Never deploy it.
 
 ## Third-party assets
 

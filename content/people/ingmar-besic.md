@@ -1,9 +1,9 @@
 ---
 title: Ingmar Bešić
 url: /people/ingmar-besic/
-description: Ingmar Bešić - Assistant Professor at the AIB laboratory.
+description: Ingmar Bešić - Associate Professor at the AIB laboratory.
 group: research-staff
-role: Assistant Professor
+role: Associate Professor
 photo: /uploads/2014/06/ingmar_besic.jpg
 photo_alt: Ingmar Bešić
 weight: 6

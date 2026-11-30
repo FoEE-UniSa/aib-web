@@ -11,7 +11,10 @@
 		<div class="col-md-6 col-xl-4">
 			<article class="card h-100 shadow-sm project-card">
 				<div class="card-body">
-					{{ with .Params.code }}<span class="badge bg-primary-subtle text-primary-emphasis mb-2">{{ . }}</span>{{ end }}
+					<div class="mb-2">
+						{{ with .Params.code }}<span class="badge bg-primary-subtle text-primary-emphasis">{{ . }}</span>{{ end }}
+						{{ if eq .Params.status "archived" }}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">Archived</span>{{ end }}
+					</div>
 					<h2 class="h5 card-title">{{ .Title }}</h2>
 				</div>
 				<div class="card-footer bg-transparent border-0 pb-3">
