@@ -6,8 +6,9 @@ University of Sarajevo.
 ## Commands
 
 ```sh
-hugo server     # local preview
-hugo --minify   # production build -> public/
+hugo server             # local preview
+hugo --minify           # production build -> public/
+python3 scripts/scholar.py  # refresh publications
 ```
 
 ## Structure
@@ -17,8 +18,8 @@ content/people/       individual person pages
 content/projects/     project pages
 content/publications/ publications page
 content/news/         news
+data/scholar.yaml
 data/publications.yaml
-data/selected_references.yaml
 data/world.json
 layouts/              Hugo templates
 static/               CSS, JS, fonts, Bootstrap, Leaflet, images, uploads
@@ -29,17 +30,21 @@ static/               CSS, JS, fonts, Bootstrap, Leaflet, images, uploads
 Markdown with YAML front matter.
 
 People fields: `title`, `slug`, `url`, `group`, `role`, `photo`, `photo_alt`,
-`weight`, `summary`, optional `cv` and `links`.
+`weight`, `summary`, `affiliation`, optional `orcid`, `research_interests`,
+`education`, `positions`, `awards`, `cv` and `links`.
 
-Project pages contain the original Google Docs URLs in `document`.
+Project fields: `code`, `document`, optional `period`, `funder`, `coordinator`
+and `partners`.
 
-Publications are in `data/publications.yaml`. Selected references are in
-`data/selected_references.yaml`.
+Publications are in `data/publications.yaml`, generated from the Google Scholar
+links on People pages.
+
+Shortcodes: `person-meta`, `project-meta`, `publications`.
 
 ## Deployment
 
-Push to `main`. `.github/workflows/deploy.yml` runs `hugo --minify` and deploys
-`public/` to GitHub Pages.
+Push to `main`. `.github/workflows/deploy.yml` runs `scripts/scholar.py`, then
+`hugo --minify`, and deploys `public/` to GitHub Pages.
 
 ## Commits
 

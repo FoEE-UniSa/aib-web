@@ -11,17 +11,34 @@ University of Sarajevo.
 hugo --minify
 ```
 
-Output: `public/`.
+Output: `public/`. The GitHub Actions workflow refreshes publications from Google
+Scholar before building.
+
+Manual publications refresh:
+
+```sh
+python3 scripts/scholar.py
+```
 
 ## Structure
 
 ```
 content/          Markdown pages
-data/             publications.yaml, selected_references.yaml, world.json
+data/             scholar.yaml, publications.yaml, world.json
 layouts/          Hugo templates
 static/           CSS, JS, fonts, Bootstrap, Leaflet, images, uploads
+scripts/          Scholar refresh
 hugo.toml         Site configuration
 ```
+
+## Content types
+
+- People: role, affiliation, profile links, optional education, positions and awards.
+- Projects: code, period, funder, coordinator, partners and documentation URL.
+- Publications: authors, venue, year, citations and Google Scholar link.
+- News: date and optional author.
+
+Shortcodes: `person-meta`, `project-meta`, `publications`.
 
 ## Deployment
 

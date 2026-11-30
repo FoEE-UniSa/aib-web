@@ -1,0 +1,25 @@
+{{ $page := . }}
+{{ $has := or $page.Params.affiliation $page.Params.orcid $page.Params.research_interests $page.Params.education $page.Params.positions $page.Params.awards $page.Params.links }}
+{{ if $has }}
+<div class="academic-meta mt-4">
+	{{ with $page.Params.affiliation }}<p class="mb-1"><span class="academic-label">Affiliation</span><br>{{ . }}</p>{{ end }}
+	{{ with $page.Params.orcid }}<p class="mb-1"><span class="academic-label">ORCID</span><br><a href="https://orcid.org/{{ . }}" target="_blank" rel="noopener">{{ . }}</a></p>{{ end }}
+	{{ with $page.Params.research_interests }}<p class="mb-1"><span class="academic-label">Research interests</span><br>{{ delimit . ", " }}</p>{{ end }}
+	{{ with $page.Params.education }}
+	<h2 class="h6 academic-label mt-3">Education</h2>
+	<ul class="mb-0">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+	{{ end }}
+	{{ with $page.Params.positions }}
+	<h2 class="h6 academic-label mt-3">Positions</h2>
+	<ul class="mb-0">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+	{{ end }}
+	{{ with $page.Params.awards }}
+	<h2 class="h6 academic-label mt-3">Awards</h2>
+	<ul class="mb-0">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+	{{ end }}
+	{{ with $page.Params.links }}
+	<h2 class="h6 academic-label mt-3">Profiles</h2>
+	{{ partial "academic-links.html" $page }}
+	{{ end }}
+</div>
+{{ end }}

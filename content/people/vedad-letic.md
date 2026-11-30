@@ -5,6 +5,7 @@ slug: vedad-letic
 description: Vedad Letić - Research Assistant at the AIB laboratory.
 group: research-staff
 role: Research Assistant
+affiliation: "AIB Laboratory, Faculty of Electrical Engineering, University of Sarajevo"
 photo: /uploads/2014/06/vedad_letic.jpg
 photo_alt: Vedad Letić
 weight: 8
@@ -17,3 +18,8 @@ links:
 ---
 
 <strong>Research areas:</strong> Calculus methods in Artificial Intelligence and Bioinformatics; Current research is based on enhanced dynamic modeling of ant colony optimization process based on predictive neural networks;
+
+
+{{< person-meta >}}
+
+{{< publications >}}

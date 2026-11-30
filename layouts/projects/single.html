@@ -5,18 +5,9 @@
 	<div class="row justify-content-center">
 		<div class="col-lg-10">
 			<header class="mb-4 pb-3 border-bottom">
-				<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-					{{ with .Params.code }}<span class="badge bg-primary-subtle text-primary-emphasis">{{ . }}</span>{{ end }}
-				</div>
 				<h1 class="display-6 fw-bold mb-0">{{ .Title }}</h1>
 			</header>
 			{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-			{{ with .Params.document }}
-			<section class="mt-4">
-				<h2 class="h4">Documentation</h2>
-				<p class="mb-0 text-break"><a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></p>
-			</section>
-			{{ end }}
 			<section class="mt-4">
 				<h2 class="h4">Related publications</h2>
 				<div class="d-flex flex-wrap gap-2">

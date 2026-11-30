@@ -1,0 +1,12 @@
+{{ $page := . }}
+{{ $has := or $page.Params.code $page.Params.period $page.Params.funder $page.Params.coordinator $page.Params.partners $page.Params.document }}
+{{ if $has }}
+<dl class="row academic-meta mt-4 mb-0">
+	{{ with $page.Params.code }}<dt class="col-sm-3">Code</dt><dd class="col-sm-9">{{ . }}</dd>{{ end }}
+	{{ with $page.Params.period }}<dt class="col-sm-3">Period</dt><dd class="col-sm-9">{{ . }}</dd>{{ end }}
+	{{ with $page.Params.funder }}<dt class="col-sm-3">Funder</dt><dd class="col-sm-9">{{ . }}</dd>{{ end }}
+	{{ with $page.Params.coordinator }}<dt class="col-sm-3">Coordinator</dt><dd class="col-sm-9">{{ . }}</dd>{{ end }}
+	{{ with $page.Params.partners }}<dt class="col-sm-3">Partners</dt><dd class="col-sm-9">{{ delimit . ", " }}</dd>{{ end }}
+	{{ with $page.Params.document }}<dt class="col-sm-3">Documentation</dt><dd class="col-sm-9 text-break"><a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></dd>{{ end }}
+</dl>
+{{ end }}

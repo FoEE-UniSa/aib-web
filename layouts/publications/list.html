@@ -45,7 +45,7 @@
 								{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
 							</p>
 							<p class="small text-body-secondary mb-1">
-								{{ .authors }}{{ with .venue }} &middot; {{ . }}{{ end }}{{ with .year }} &middot; {{ . }}{{ end }}{{ with .cited_by }} &middot; cited by {{ . }}{{ end }}{{ with .doi }} &middot; <a href="https://doi.org/{{ . }}">DOI</a>{{ end }}{{ if and .scholar_url .doi }} &middot; <a href="{{ .scholar_url }}">Scholar</a>{{ end }}
+								{{ .authors }}{{ with .venue }} &middot; {{ . }}{{ end }}{{ with .year }} &middot; {{ . }}{{ end }}{{ with .cited_by }} &middot; cited by {{ . }}{{ end }}
 							</p>
 							<p class="small mb-0">
 								{{ range .people }}

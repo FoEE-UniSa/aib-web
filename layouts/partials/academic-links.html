@@ -1,0 +1,10 @@
+{{ with .Params.links }}
+<ul class="list-unstyled small mb-0">
+	{{ range . }}
+	{{ $label := lower .label }}
+	{{ $icon := "bi-link-45deg" }}
+	{{ if in $label "scholar" }}{{ $icon = "bi-mortarboard" }}{{ else if in $label "orcid" }}{{ $icon = "bi-person-badge" }}{{ else if in $label "scopus" }}{{ $icon = "bi-journal-text" }}{{ else if in $label "researchgate" }}{{ $icon = "bi-people" }}{{ else if in $label "linkedin" }}{{ $icon = "bi-linkedin" }}{{ end }}
+	<li class="mb-1"><a href="{{ .url }}" target="_blank" rel="noopener"><i class="bi {{ $icon }} me-1" aria-hidden="true"></i>{{ .label }}</a></li>
+	{{ end }}
+</ul>
+{{ end }}

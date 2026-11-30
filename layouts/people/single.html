@@ -1,10 +1,5 @@
 {{ define "main" }}
 {{ partial "breadcrumbs.html" . }}
-{{ $slug := .Params.slug }}
-{{ $pubs := slice }}
-{{ range hugo.Data.publications }}
-{{ if in .people $slug }}{{ $pubs = $pubs | append . }}{{ end }}
-{{ end }}
 <div class="container py-4 py-lg-5">
 	<div class="row g-4 g-lg-5">
 		<div class="col-md-4 col-lg-3">
@@ -17,14 +12,6 @@
 			{{ if not $external }}{{ $cvHref = . | strings.TrimPrefix "/" | relURL }}{{ end }}
 			<a class="btn btn-primary btn-sm mb-4" href="{{ $cvHref }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}><i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Curriculum vitae</a>
 			{{ end }}
-			{{ with .Params.links }}
-			<h2 class="h6 text-uppercase text-body-secondary">Profiles</h2>
-			<ul class="list-unstyled small">
-				{{ range . }}
-				<li class="mb-1"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }} <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
-				{{ end }}
-			</ul>
-			{{ end }}
 			<a class="small text-decoration-none" href="{{ "people/" | relURL }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> All people</a>
 		</div>
 		<div class="col-md-8 col-lg-9">
@@ -33,58 +20,6 @@
 				{{ with .Params.role }}<p class="lead text-body-secondary mb-0">{{ . }}</p>{{ end }}
 			</header>
 			<div class="prose">{{ .Content }}</div>
-			{{ $legacy := where hugo.Data.selected_references "slug" $slug }}
-
-			{{ if $pubs }}
-			<section class="mt-5">
-				<div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
-					<h2 class="h4 mb-0">Publications</h2>
-					<span class="small text-body-secondary">{{ len $pubs }} indexed on Google Scholar</span>
-				</div>
-				<ul class="list-unstyled">
-					{{ range first 10 $pubs }}
-					<li class="mb-3">
-						<p class="mb-1 publication-title">
-							{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
-						</p>
-						<p class="small text-body-secondary mb-0">
-							{{ .authors }}{{ with .venue }} &middot; {{ . }}{{ end }}{{ with .year }} &middot; {{ . }}{{ end }}{{ with .cited_by }} &middot; cited by {{ . }}{{ end }}{{ with .doi }} &middot; <a href="https://doi.org/{{ . }}">DOI</a>{{ end }}{{ if and .scholar_url .doi }} &middot; <a href="{{ .scholar_url }}">Scholar</a>{{ end }}
-						</p>
-					</li>
-					{{ end }}
-				</ul>
-				{{ if gt (len $pubs) 10 }}
-				<a class="link-primary text-decoration-none" href="{{ printf "publications/?person=%s" $slug | relURL }}">All {{ len $pubs }} publications <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-				{{ end }}
-				{{ with $legacy }}
-				<details class="mt-4">
-					<summary class="fw-semibold">Selected references</summary>
-					<ul class="list-unstyled mt-3">
-						{{ range . }}
-						<li class="mb-3">
-							<p class="mb-1">{{ .citation }}</p>
-							{{ with .url }}<a class="small" href="{{ . }}" target="_blank" rel="noopener">Link <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>{{ end }}
-						</li>
-						{{ end }}
-					</ul>
-				</details>
-				{{ end }}
-			</section>
-			{{ else }}
-			{{ with $legacy }}
-			<section class="mt-5">
-				<h2 class="h4 mb-3">Selected references</h2>
-				<ul class="list-unstyled">
-					{{ range . }}
-					<li class="mb-3">
-						<p class="mb-1">{{ .citation }}</p>
-						{{ with .url }}<a class="small" href="{{ . }}" target="_blank" rel="noopener">Link <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>{{ end }}
-					</li>
-					{{ end }}
-				</ul>
-			</section>
-			{{ end }}
-			{{ end }}
 		</div>
 	</div>
 </div>
