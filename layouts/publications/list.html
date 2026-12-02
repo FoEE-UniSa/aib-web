@@ -35,7 +35,7 @@
 				</div>
 			</div>
 			<p id="pub-count" class="text-body-secondary small" aria-live="polite">{{ len $pubs }} publications</p>
-			<ul class="list-unstyled" id="pub-list">
+			<ul class="list-unstyled publication-list" id="pub-list">
 				{{ range $pubs }}
 				<li class="mb-4 pb-3 border-bottom" data-publication data-people="{{ delimit .people " " }}">
 					<div class="d-flex align-items-start gap-2">

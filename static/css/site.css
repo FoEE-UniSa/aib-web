@@ -24,6 +24,13 @@
 html {
 	scroll-behavior: smooth;
 	scroll-padding-top: 5.5rem;
+	scrollbar-gutter: stable;
+	color-scheme: light;
+	accent-color: var(--bs-primary);
+}
+
+[data-bs-theme="dark"] {
+	color-scheme: dark;
 }
 
 body {
@@ -185,6 +192,13 @@ h1, h2, h3, h4, h5, h6,
 .prose p,
 .prose li {
 	line-height: 1.75;
+	text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+	text-wrap: balance;
 }
 
 .prose a {
@@ -391,6 +405,7 @@ h1, h2, h3, h4, h5, h6,
 	font-weight: 600;
 	line-height: 1.45;
 	margin: 0 0 0.35rem;
+	text-wrap: balance;
 }
 
 .prose .poster-title a {
@@ -430,6 +445,11 @@ h1, h2, h3, h4, h5, h6,
 		grid-template-columns: 78px 1fr;
 		gap: 0.9rem;
 	}
+}
+
+.publication-list > li:nth-child(n+6) {
+	content-visibility: auto;
+	contain-intrinsic-size: auto none auto 150px;
 }
 
 /* Map */
